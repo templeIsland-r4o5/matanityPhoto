@@ -1,536 +1,2230 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>マタニティフォト カタログ比較</title>
-<style>
-  :root {
-    --bg: #faf8f5;
-    --surface: #ffffff;
-    --border: #eae5dc;
-    --text: #2c2825;
-    --muted: #7a726a;
-    --accent: #8c6d53;
-    --accent-soft: #f3ede6;
-    --fav: #d4882a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(250, 248, 245, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 14px 10px;
-  }
-  .header-top {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .brand {
-    display: flex;
-    flex-direction: column;
-  }
-  .brand-sub {
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-  h1 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-  .controls {
-    max-width: 1100px;
-    margin: 10px auto 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-  .btn-group {
-    display: inline-flex;
-    background: var(--accent-soft);
-    border-radius: 8px;
-    padding: 2px;
-  }
-  button {
-    font-family: inherit;
-    font-size: 0.78rem;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s;
-  }
-  button.active {
-    background: var(--surface);
-    color: var(--text);
-    font-weight: 600;
-    box-shadow: 0 1px 3px rgba(44, 40, 37, 0.08);
-  }
-  .cand-nav {
-    max-width: 1100px;
-    margin: 10px auto 0;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .cand-nav::-webkit-scrollbar { display: none; }
-  .cand-chip {
-    flex: 0 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.78rem;
-    color: var(--text);
-  }
-  .cand-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  main {
-    max-width: 1100px;
-    margin: 14px auto 48px;
-    padding: 0 12px;
-  }
-  .cand-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 2px 10px rgba(44, 40, 37, 0.03);
-  }
-  .cand-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .cand-title {
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-  .cand-counts {
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-  .sub-heading {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 14px 0 8px;
-    letter-spacing: 0.04em;
-  }
-  .sub-heading:first-of-type { margin-top: 0; }
-  .grid {
-    display: grid;
-    gap: 8px;
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: 640px) {
-    .grid {
-      gap: 12px;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>マタニティフォト カタログギフト</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-sub: #f5efe6;
+      --border: #e8dfd3;
+      --border-strong: #d5c7b6;
+      --text: #2f2924;
+      --muted: #7c7167;
+      --accent: #8c6a4f;
+      --accent-dark: #6e513a;
+      --accent-soft: #f2ebe1;
+      --keep: #c95f6b;
+      --keep-soft: #fdf0f2;
+      --fav: #d98a2b;
+      --fav-soft: #fef6e9;
+      --shadow-sm: 0 2px 8px rgba(47, 41, 36, 0.05);
+      --shadow-md: 0 8px 24px rgba(47, 41, 36, 0.09);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --bottom-nav-h: 64px;
     }
-    main { padding: 0 20px; }
-    .cand-section { padding: 20px; }
-  }
-  .card {
-    position: relative;
-    background: #f3f0eb;
-    border-radius: 10px;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    cursor: pointer;
-  }
-  .card img {
-    width: 100%;
-    height: 100%;
-    object-fit: var(--fit-mode, cover);
-    display: block;
-  }
-  .card .fav-btn {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.88);
-    color: #aaa;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-  }
-  .card .fav-btn.is-fav {
-    color: var(--fav);
-    background: #fff;
-  }
-  .card .badge {
-    position: absolute;
-    bottom: 6px;
-    left: 6px;
-    background: rgba(44, 40, 37, 0.65);
-    color: #fff;
-    font-size: 0.68rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    pointer-events: none;
-  }
-  .card .fallback {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    text-align: center;
-    font-size: 0.7rem;
-    color: var(--muted);
-    word-break: break-all;
-  }
-  /* ライトボックス */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(20, 18, 16, 0.92);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 100%;
-    max-height: 76vh;
-    object-fit: contain;
-    border-radius: 8px;
-  }
-  .lb-bar {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    align-items: center;
-    color: #fff;
-    font-size: 0.85rem;
-  }
-  .lb-bar button {
-    background: rgba(255,255,255,0.16);
-    color: #fff;
-    padding: 8px 14px;
-    font-size: 0.85rem;
-  }
-  .lb-close {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    font-size: 1.5rem;
-    color: #fff;
-    padding: 8px;
-  }
-</style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 24px);
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* ===== ウェルカムメッセージ（ギフトカードモーダル） ===== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(34, 28, 23, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .welcome-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffdf9 0%, #faf5ed 100%);
+      border: 1px solid #e6d8c5;
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 20px 50px rgba(25, 18, 12, 0.28);
+      position: relative;
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+    }
+
+    .welcome-overlay.open .welcome-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(140, 106, 79, 0.28);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .welcome-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: inset 0 0 0 1px rgba(140, 106, 79, 0.18);
+    }
+
+    .welcome-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .welcome-title {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .welcome-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border-strong);
+      margin: 0 auto 16px;
+    }
+
+    .welcome-body {
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: #3d352e;
+      white-space: pre-wrap;
+      background: rgba(255, 255, 255, 0.68);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(232, 223, 211, 0.8);
+    }
+
+    .welcome-sender {
+      margin-top: 14px;
+      text-align: right;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: 0.92rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      padding-right: 4px;
+    }
+
+    .welcome-guide {
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.55;
+    }
+
+    .welcome-guide strong {
+      color: var(--accent-dark);
+    }
+
+    .welcome-btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 14px rgba(140, 106, 79, 0.32);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .welcome-btn:active {
+      transform: scale(0.98);
+      background: var(--accent-dark);
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 8px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .pill-group button {
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding: 5px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: all 0.15s;
+      min-height: 28px;
+    }
+
+    .pill-group button.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 候補選択チップ（横スクロール） */
+    .cand-nav-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cand-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .cand-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cand-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      min-height: 34px;
+      transition: all 0.18s ease;
+    }
+
+    .cand-chip .keep-dot {
+      color: var(--keep);
+      font-size: 0.72rem;
+    }
+
+    .cand-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(140, 106, 79, 0.28);
+    }
+
+    .cand-chip.active .keep-dot {
+      color: #ffd6dc;
+    }
+
+    /* サブフィルターバー（衣装/イメージ & 表示切替） */
+    .sub-toolbar {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== メインコンテンツ ===== */
+    main {
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--accent-dark);
+    }
+
+    .status-banner button {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ===== 各候補カード（カタログページ風） ===== */
+    .cand-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 11px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cand-title-wrap {
+      min-width: 0;
+    }
+
+    .cand-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .cand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cand-counts {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cand-header-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .keep-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      min-height: 36px;
+      transition: all 0.18s ease;
+    }
+
+    .keep-btn.is-kept {
+      background: var(--keep-soft);
+      border-color: var(--keep);
+      color: var(--keep);
+    }
+
+    .keep-btn:active {
+      transform: scale(0.96);
+    }
+
+    .detail-link-btn {
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      min-height: 36px;
+    }
+
+    .sub-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 8px;
+    }
+
+    .sub-heading-row:first-of-type {
+      margin-top: 2px;
+    }
+
+    .sub-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-heading-tag {
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .swipe-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* 横スワイプカルーセル（一覧比較時にスマホで超見やすい） */
+    .rail {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail .card {
+      flex: 0 0 43%;
+      max-width: 185px;
+      scroll-snap-align: start;
+    }
+
+    /* グリッド表示（単一候補表示時・全展開時） */
+    .grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      }
+
+      .rail .card {
+        flex: 0 0 175px;
+      }
+
+      main {
+        padding: 0 20px;
+      }
+
+      .cand-section {
+        padding: 20px;
+      }
+    }
+
+    .more-card-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    /* 写真カード */
+    .card {
+      position: relative;
+      background: #f2ede6;
+      border-radius: 11px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: var(--fit-mode, cover);
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .card .fav-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      color: #b5aba0;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      z-index: 2;
+    }
+
+    .card .fav-btn.is-fav {
+      color: var(--fav);
+      background: #fff;
+    }
+
+    .card .badge {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(44, 38, 33, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.66rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .card .fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      gap: 4px;
+    }
+
+    /* ===== 横並び比較ビュー（カタログ比較モード） ===== */
+    .compare-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-panel-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .compare-panel-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .compare-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cmp-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cmp-chip.selected {
+      background: var(--keep);
+      border-color: var(--keep);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* スマホで2候補を左右に並べて衣装・イメージを直接比較 */
+    .side-by-side-board {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+
+    .sbs-grid {
+      display: grid;
+      gap: 10px;
+      min-width: 100%;
+    }
+
+    .sbs-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .sbs-col-header {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .sbs-col-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sbs-col-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .sbs-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sbs-cat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .empty-state-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    /* ===== スマホ親指操作用 ボトムナビゲーション ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: rgba(255, 253, 250, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(47, 41, 36, 0.06);
+    }
+
+    .bottom-nav-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 500;
+      min-height: 48px;
+      transition: all 0.15s;
+    }
+
+    .nav-tab .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .nav-tab.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 22px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--keep);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge.fav-badge {
+      background: var(--fav);
+    }
+
+    /* ===== ライトボックス（スワイプ対応拡大ビュー） ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(18, 16, 14, 0.94);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      gap: 8px;
+    }
+
+    .lb-info {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .lb-counter {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-left: 6px;
+    }
+
+    .lb-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: 10px 0;
+      position: relative;
+      user-select: none;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .lb-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lb-swipe-tip {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .lb-controls {
+      display: flex;
+      width: 100%;
+      max-width: 420px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 11px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 42px;
+    }
+
+    .lb-btn.is-fav {
+      background: var(--fav);
+      color: #fff;
+    }
+
+    .lb-nav-btn {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 1rem;
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <span class="brand-sub">Maternity Photo Catalog</span>
-      <h1>撮影プラン比較</h1>
-    </div>
-    <div class="btn-group" id="modeGroup">
-      <button data-mode="list" class="active">すべて</button>
-      <button data-mode="favs">★ お気に入り</button>
-    </div>
-  </div>
-  <div class="controls">
-    <div class="btn-group" id="catGroup">
-      <button data-cat="all" class="active">両方</button>
-      <button data-cat="costume">衣装</button>
-      <button data-cat="image">撮影イメージ</button>
-    </div>
-    <div class="btn-group" id="fitGroup">
-      <button data-fit="cover" class="active">大きく</button>
-      <button data-fit="contain">全体</button>
-    </div>
-  </div>
-  <div class="cand-nav" id="candNav"></div>
-</header>
+  <!-- =========================================================================
+     ★ ウェルカムメッセージ編集エリア ★
+     プレゼント元からのメッセージは、下の ` `（バッククォート）や " " の間の文章を
+     直接書き換えるだけで変更できます。本文中の改行もそのまま反映されます。
+     ========================================================================= -->
+  <script>
+    const WELCOME_CONFIG = {
+      // カード上部の小さな英語ラベル
+      subtitle: "SPECIAL GIFT CATALOG",
 
-<main id="app"></main>
+      // メッセージのタイトル
+      title: "マタニティフォトのプレゼント",
 
-<div class="lightbox" id="lightbox">
-  <button class="lb-close" id="lbClose" title="閉じる">✕</button>
-  <img id="lbImg" src="" alt="">
-  <div class="lb-bar">
-    <button id="lbPrev">← 前へ</button>
-    <span id="lbCaption"></span>
-    <button id="lbNext">次へ →</button>
-    <button id="lbFav">☆ お気に入り</button>
-  </div>
-</div>
+      // メッセージ本文（改行はそのまま画面に反映されます）
+      message: `いつもありがとう。
+赤ちゃんと過ごす今だけの特別な時間を、素敵な写真として残してほしくて、マタニティフォトのカタログを作りました。
 
-<script>
-const CANDIDATES = [{"id": "c1", "name": "候補 1", "costume": [{"src": "https://studio.benesse.ne.jp/costume/.assets/thumbnail/26Win_mata-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/costume/.assets/thumbnail/S23_mata_free-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/costume/.assets/thumbnail/topimg160-640wri-320si.jpg", "alt": ""}], "image": [{"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/ikb2606071400_015-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/B_007-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/_038-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/_018-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/nkt220313_ig-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo024-640wri-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo019-640wri-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo013-640wri-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo011-640wri-320si.jpg", "alt": ""}, {"src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo004-640wri-320si.jpg", "alt": ""}]}, {"id": "c2", "name": "候補 2", "costume": [{"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2185-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2184-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2182-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2179-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2178-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2176-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2173-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2172-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2170-thumb.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2168-thumb.jpg", "alt": ""}], "image": [{"src": "https://www.happilyphoto.jp/wp-content/uploads/2026/12/20260822f06_3205233_038_390260.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2026/12/20260802f01_3205183_050_390260.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2026/11/20251127k04_1925644_009_390260.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2026/08/260_390-20.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2026/07/20260402y01_1537619_006_390260.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2026/06/sucre_maternity_3_390260.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2025/06/260_390-12.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2025/05/260_390-24.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2025/03/20250105ao04_4100785_014_390260.jpg", "alt": ""}, {"src": "https://www.happilyphoto.jp/wp-content/uploads/2025/03/20250105ao04_4100785_003_390260.jpg", "alt": ""}]}, {"id": "c3", "name": "候補 3", "costume": [{"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-4-28.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-6-25.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-3-29.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-2-32.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2022/06/kichijoji_2_1.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-9-26.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-10-21.webp", "alt": ""}], "image": [{"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-3-30.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-2-33.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-49.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-1-29.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-4-29.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-5-29.webp", "alt": ""}]}, {"id": "c4", "name": "候補 4", "costume": [{"src": "https://www.lovstmade.com/wp-content/uploads/2026/06/78014.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2026/06/78015-scaled.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2026/06/78057　マタニティドレス.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-1-32.webp", "alt": ""}], "image": [{"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-12-11.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-19-2.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-11-15.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-18-2.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-17-4.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-16-4.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-14-5.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-15-4.webp", "alt": ""}, {"src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-13-7.webp", "alt": ""}]}, {"id": "c5", "name": "候補 5", "costume": [{"src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-kawasaki_dress01_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-kawasaki_dress03_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/noborito_dress01_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/kohoku_dress01_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/kohoku_dress04_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-yokohama_dress06_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-yokohama_dress08_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/konan_dress03_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/yamate_dress01_thumb.jpg", "alt": ""}, {"src": "https://studio-cocoa.com/shooting/matamama/costume/images/yamate_dress03_thumb.jpg", "alt": ""}], "image": []}, {"id": "c6", "name": "候補 6", "costume": [{"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-10-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-09-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-08-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-07-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-06-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-05-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-04-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-03-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-02-534x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-01-534x800.jpg", "alt": ""}], "image": [{"src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-09-533x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-04.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-07-533x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-08.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-10-533x800.jpg", "alt": ""}, {"src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-06.jpg", "alt": ""}]}, {"id": "c7", "name": "候補 7", "costume": [{"src": "https://cloche-photo.com/images/clothing/1-maternity/mt-001.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/clothing/1-maternity/mt-002.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/clothing/1-maternity/md-2-1-resize.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/clothing/1-maternity/md-2-2-resize.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/clothing/1-maternity/md-3-1-resize.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/clothing/1-maternity/md-3-2-resize.jpg", "alt": ""}], "image": [{"src": "https://cloche-photo.com/images/plan/top-slide/plan01_10.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_01.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_02.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_03.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_04.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_05.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_06.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_07.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_08.jpg", "alt": ""}, {"src": "https://cloche-photo.com/images/plan/top-slide/plan01_09.jpg", "alt": ""}]}];
+いくつかスタジオの候補をピックアップしてみたので、着てみたい衣装や好きな雰囲気の写真を見比べながら、気になるところをゆっくり選んでみてね。
 
-const state = {
-  mode: "list",
-  cat: "all",
-  fit: "cover",
-  selectedCands: new Set(CANDIDATES.map(c => c.id)),
-  favs: new Set(JSON.parse(localStorage.getItem("maternity_favs") || "[]")),
-  lbList: [],
-  lbIndex: 0
-};
+素敵な思い出になりますように！`,
 
-function saveFavs() {
-  localStorage.setItem("maternity_favs", JSON.stringify([...state.favs]));
-}
+      // 贈り主の名前（表示しない場合は "" にしてください）
+      sender: "〇〇 より",
 
-function renderNav() {
-  const nav = document.getElementById("candNav");
-  nav.innerHTML = "";
-  const allBtn = document.createElement("button");
-  allBtn.className = "cand-chip" + (state.selectedCands.size === CANDIDATES.length ? " active" : "");
-  allBtn.textContent = "すべて表示";
-  allBtn.onclick = () => {
-    if (state.selectedCands.size === CANDIDATES.length) state.selectedCands.clear();
-    else CANDIDATES.forEach(c => state.selectedCands.add(c.id));
-    render();
-  };
-  nav.appendChild(allBtn);
+      // カタログを開くボタンの文字
+      buttonText: "カタログを開いて見比べる",
 
-  CANDIDATES.forEach(c => {
-    const btn = document.createElement("button");
-    btn.className = "cand-chip" + (state.selectedCands.has(c.id) ? " active" : "");
-    btn.textContent = c.name;
-    btn.onclick = () => {
-      if (state.selectedCands.has(c.id)) state.selectedCands.delete(c.id);
-      else state.selectedCands.add(c.id);
-      render();
+      // サイトを開くたびに毎回自動表示するか（true: 毎回表示 / false: 初回アクセス時のみ自動表示）
+      // ※ false にしても、画面下の「メッセージ」ボタンからいつでも読み返せます
+      showEveryVisit: true
     };
-    nav.appendChild(btn);
-  });
-}
+  </script>
+  <!-- ==================== ★ ウェルカムメッセージ編集エリアここまで ★ ==================== -->
 
-function createCard(item, candName, catLabel, flatList) {
-  const card = document.createElement("div");
-  card.className = "card";
 
-  const img = document.createElement("img");
-  img.src = item.src;
-  img.alt = `${candName} ${catLabel}`;
-  img.loading = "lazy";
-  img.onerror = () => {
-    img.style.display = "none";
-    const fb = document.createElement("div");
-    fb.className = "fallback";
-    fb.textContent = `表示不可 (${item.src})`;
-    card.appendChild(fb);
-  };
+  <!-- ウェルカムメッセージ モーダル（JSで内容を流し込み・表示制御） -->
+  <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-icon" aria-hidden="true">🎁</div>
+      <div class="welcome-sub" id="welcomeSub"></div>
+      <h2 class="welcome-title" id="welcomeTitle"></h2>
+      <div class="welcome-divider"></div>
+      <div class="welcome-body" id="welcomeBody"></div>
+      <div class="welcome-sender" id="welcomeSender"></div>
+      <div class="welcome-guide">
+        <strong>💡 カタログの使い方</strong><br>
+        ・上のボタンから<strong>見たい候補</strong>をタップして切り替えられます<br>
+        ・気になった候補は<strong>「♡ キープ」</strong>すると横並びで比較できます
+      </div>
+      <button type="button" class="welcome-btn" id="welcomeCloseBtn"></button>
+    </div>
+  </div>
 
-  const badge = document.createElement("span");
-  badge.className = "badge";
-  badge.textContent = catLabel;
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-sub">Maternity Photo Gift</span>
+          <h1 id="pageHeading">撮影プラン カタログ</h1>
+        </div>
+        <div class="header-actions">
+          <div class="pill-group" id="fitGroup" title="写真の表示サイズ">
+            <button type="button" data-fit="cover" class="active">大きく</button>
+            <button type="button" data-fit="contain">全体</button>
+          </div>
+        </div>
+      </div>
 
-  const favBtn = document.createElement("button");
-  favBtn.className = "fav-btn" + (state.favs.has(item.src) ? " is-fav" : "");
-  favBtn.textContent = "★";
-  favBtn.onclick = (e) => {
-    e.stopPropagation();
-    if (state.favs.has(item.src)) state.favs.delete(item.src);
-    else state.favs.add(item.src);
-    saveFavs();
-    favBtn.classList.toggle("is-fav", state.favs.has(item.src));
-    if (state.mode === "favs") render();
-  };
+      <!-- 候補切り替えナビ（カタログモード時に表示） -->
+      <div id="catalogToolbar">
+        <div class="cand-nav-wrap">
+          <div class="cand-nav" id="candNav"></div>
+        </div>
+        <div class="sub-toolbar">
+          <div class="pill-group" id="catGroup">
+            <button type="button" data-cat="all" class="active">両方</button>
+            <button type="button" data-cat="costume">衣装のみ</button>
+            <button type="button" data-cat="image">撮影イメージ</button>
+          </div>
+          <div class="pill-group" id="layoutGroup">
+            <button type="button" data-layout="swipe" class="active">横スワイプ</button>
+            <button type="button" data-layout="grid">すべて展開</button>
+          </div>
+        </div>
+      </div>
 
-  const idx = flatList.length;
-  flatList.push({ src: item.src, caption: `${candName}・${catLabel}` });
-  card.onclick = () => openLightbox(flatList, idx);
+      <!-- 比較・お気に入りモード時のカテゴリ切替 -->
+      <div id="subViewToolbar" style="display:none; margin-top:8px;">
+        <div class="sub-toolbar">
+          <div class="pill-group" id="subCatGroup">
+            <button type="button" data-cat="all" class="active">両方</button>
+            <button type="button" data-cat="costume">衣装のみ</button>
+            <button type="button" data-cat="image">撮影イメージ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  card.appendChild(img);
-  card.appendChild(badge);
-  card.appendChild(favBtn);
-  return card;
-}
+  <main id="app"></main>
 
-function renderCandidateContent(c, flatList) {
-  const frag = document.createDocumentFragment();
-  const showCostume = (state.cat === "all" || state.cat === "costume") && c.costume.length > 0;
-  const showImage = (state.cat === "all" || state.cat === "image") && c.image.length > 0;
+  <!-- スマホ親指操作用 ボトムナビゲーション -->
+  <nav class="bottom-nav" aria-label="メインメニュー">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-view="catalog">
+        <span class="nav-icon">📖</span>
+        <span>カタログ</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="compare">
+        <span class="nav-icon">⚖️</span>
+        <span>並べて比較</span>
+        <span class="nav-badge" id="keepBadge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="favs">
+        <span class="nav-icon">★</span>
+        <span>お気に入り</span>
+        <span class="nav-badge fav-badge" id="favBadge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="nav-tab" id="openWelcomeBtn">
+        <span class="nav-icon">🎁</span>
+        <span>メッセージ</span>
+      </button>
+    </div>
+  </nav>
 
-  if (showCostume) {
-    const h = document.createElement("div");
-    h.className = "sub-heading";
-    h.textContent = `衣装 (${c.costume.length})`;
-    frag.appendChild(h);
-    const g = document.createElement("div");
-    g.className = "grid";
-    c.costume.forEach(item => g.appendChild(createCard(item, c.name, "衣装", flatList)));
-    frag.appendChild(g);
-  }
-  if (showImage) {
-    const h = document.createElement("div");
-    h.className = "sub-heading";
-    h.textContent = `撮影イメージ (${c.image.length})`;
-    frag.appendChild(h);
-    const g = document.createElement("div");
-    g.className = "grid";
-    c.image.forEach(item => g.appendChild(createCard(item, c.name, "イメージ", flatList)));
-    frag.appendChild(g);
-  }
-  if (!showCostume && !showImage) {
-    const p = document.createElement("p");
-    p.style.color = "var(--muted)";
-    p.style.fontSize = "0.85rem";
-    p.textContent = "該当する写真がありません。";
-    frag.appendChild(p);
-  }
-  return frag;
-}
+  <!-- 写真拡大ライトボックス（左右スワイプ対応） -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <div>
+        <span class="lb-info" id="lbCaption"></span>
+        <span class="lb-counter" id="lbCounter"></span>
+      </div>
+      <button type="button" class="lb-close" id="lbClose" aria-label="閉じる">✕</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-swipe-tip">← 左右にスワイプして前後の写真を見る →</div>
+      <div class="lb-controls">
+        <button type="button" class="lb-nav-btn" id="lbPrev" aria-label="前の写真">←</button>
+        <button type="button" class="lb-btn" id="lbFav">☆ 写真をお気に入り</button>
+        <button type="button" class="lb-nav-btn" id="lbNext" aria-label="次の写真">→</button>
+      </div>
+    </div>
+  </div>
 
-function render() {
-  document.documentElement.style.setProperty("--fit-mode", state.fit);
-  renderNav();
+  <script>
+    const CANDIDATES = [
+      {
+        "id": "c1",
+        "name": "候補 1",
+        "costume": [
+          {
+            "src": "https://studio.benesse.ne.jp/costume/.assets/thumbnail/26Win_mata-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/costume/.assets/thumbnail/S23_mata_free-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/costume/.assets/thumbnail/topimg160-640wri-320si.jpg",
+            "alt": ""
+          }
+        ],
+        "image": [
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/ikb2606071400_015-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/B_007-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/_038-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/_018-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/nkt220313_ig-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo024-640wri-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo019-640wri-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo013-640wri-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo011-640wri-320si.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio.benesse.ne.jp/gallery/.assets/thumbnail/photo004-640wri-320si.jpg",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "name": "候補 2",
+        "costume": [
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2185-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2184-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2182-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2179-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2178-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2176-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2173-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2172-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2170-thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2017/08/2168-thumb.jpg",
+            "alt": ""
+          }
+        ],
+        "image": [
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2026/12/20260822f06_3205233_038_390260.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2026/12/20260802f01_3205183_050_390260.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2026/11/20251127k04_1925644_009_390260.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2026/08/260_390-20.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2026/07/20260402y01_1537619_006_390260.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2026/06/sucre_maternity_3_390260.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2025/06/260_390-12.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2025/05/260_390-24.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2025/03/20250105ao04_4100785_014_390260.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.happilyphoto.jp/wp-content/uploads/2025/03/20250105ao04_4100785_003_390260.jpg",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "name": "候補 3",
+        "costume": [
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-4-28.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-6-25.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-3-29.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-2-32.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2022/06/kichijoji_2_1.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-9-26.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-10-21.webp",
+            "alt": ""
+          }
+        ],
+        "image": [
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-3-30.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-2-33.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-49.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-1-29.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-4-29.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-5-29.webp",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "name": "候補 4",
+        "costume": [
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2026/06/78014.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2026/06/78015-scaled.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2026/06/78057　マタニティドレス.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-1-32.webp",
+            "alt": ""
+          }
+        ],
+        "image": [
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-12-11.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-19-2.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-11-15.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-18-2.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-17-4.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-16-4.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-14-5.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-15-4.webp",
+            "alt": ""
+          },
+          {
+            "src": "https://www.lovstmade.com/wp-content/uploads/2024/01/マイプロジェクト-13-7.webp",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "name": "候補 5",
+        "costume": [
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-kawasaki_dress01_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-kawasaki_dress03_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/noborito_dress01_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/kohoku_dress01_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/kohoku_dress04_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-yokohama_dress06_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/shin-yokohama_dress08_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/konan_dress03_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/yamate_dress01_thumb.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://studio-cocoa.com/shooting/matamama/costume/images/yamate_dress03_thumb.jpg",
+            "alt": ""
+          }
+        ],
+        "image": []
+      },
+      {
+        "id": "c6",
+        "name": "候補 6",
+        "costume": [
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-10-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-09-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-08-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-07-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-06-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-05-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-04-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-03-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-02-534x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2026/05/maternity_clothes-01-534x800.jpg",
+            "alt": ""
+          }
+        ],
+        "image": [
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-09-533x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-04.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-07-533x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-08.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-10-533x800.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://www.precieux-studio.com/wp-content/uploads/2024/09/maternity-06.jpg",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "name": "候補 7",
+        "costume": [
+          {
+            "src": "https://cloche-photo.com/images/clothing/1-maternity/mt-001.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/clothing/1-maternity/mt-002.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/clothing/1-maternity/md-2-1-resize.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/clothing/1-maternity/md-2-2-resize.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/clothing/1-maternity/md-3-1-resize.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/clothing/1-maternity/md-3-2-resize.jpg",
+            "alt": ""
+          }
+        ],
+        "image": [
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_10.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_01.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_02.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_03.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_04.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_05.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_06.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_07.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_08.jpg",
+            "alt": ""
+          },
+          {
+            "src": "https://cloche-photo.com/images/plan/top-slide/plan01_09.jpg",
+            "alt": ""
+          }
+        ]
+      }
+    ];
 
-  const app = document.getElementById("app");
-  app.innerHTML = "";
-  const flatList = [];
-  const activeCands = CANDIDATES.filter(c => state.selectedCands.has(c.id));
+    const state = {
+      view: "catalog",       // "catalog" | "compare" | "favs"
+      activeCand: "all",     // "all" または "c1"〜"c7"（単一選択で直感的に絞り込み）
+      cat: "all",            // "all" | "costume" | "image"
+      fit: "cover",          // "cover" | "contain"
+      layout: "swipe",       // "swipe"（一覧比較しやすい横スワイプ） | "grid"（全写真展開）
+      keptCands: new Set(JSON.parse(localStorage.getItem("maternity_kept_cands") || "[]")),
+      favs: new Set(JSON.parse(localStorage.getItem("maternity_favs") || "[]")),
+      lbList: [],
+      lbIndex: 0
+    };
 
-  if (state.mode === "favs") {
-    const sec = document.createElement("section");
-    sec.className = "cand-section";
-    sec.innerHTML = `<div class="cand-header"><div class="cand-title">お気に入り</div><div class="cand-counts">${state.favs.size}枚</div></div>`;
-    const g = document.createElement("div");
-    g.className = "grid";
-    CANDIDATES.forEach(c => {
-      [...c.costume.map(i => ({...i, cat: "衣装"})), ...c.image.map(i => ({...i, cat: "イメージ"}))].forEach(item => {
-        if (state.favs.has(item.src)) {
-          g.appendChild(createCard(item, c.name, item.cat, flatList));
+    /* ===== ウェルカムメッセージ初期化（JS制御） ===== */
+    function initWelcomeModal() {
+      const overlay = document.getElementById("welcomeOverlay");
+      const subEl = document.getElementById("welcomeSub");
+      const titleEl = document.getElementById("welcomeTitle");
+      const bodyEl = document.getElementById("welcomeBody");
+      const senderEl = document.getElementById("welcomeSender");
+      const closeBtn = document.getElementById("welcomeCloseBtn");
+
+      subEl.textContent = WELCOME_CONFIG.subtitle || "";
+      titleEl.textContent = WELCOME_CONFIG.title || "ウェルカムメッセージ";
+      bodyEl.textContent = (WELCOME_CONFIG.message || "").trim();
+
+      if (WELCOME_CONFIG.sender) {
+        senderEl.textContent = WELCOME_CONFIG.sender;
+        senderEl.style.display = "block";
+      } else {
+        senderEl.style.display = "none";
+      }
+      closeBtn.textContent = WELCOME_CONFIG.buttonText || "カタログを見る";
+
+      function openWelcome() {
+        overlay.classList.add("open");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeWelcome() {
+        overlay.classList.remove("open");
+        document.body.classList.remove("modal-open");
+        localStorage.setItem("maternity_welcome_seen", "1");
+      }
+
+      closeBtn.addEventListener("click", closeWelcome);
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeWelcome();
+      });
+      document.getElementById("openWelcomeBtn").addEventListener("click", openWelcome);
+
+      const alreadySeen = localStorage.getItem("maternity_welcome_seen") === "1";
+      if (WELCOME_CONFIG.showEveryVisit || !alreadySeen) {
+        requestAnimationFrame(() => openWelcome());
+      }
+    }
+
+    /* ===== ストレージ保存 & バッジ更新 ===== */
+    function saveKeptCands() {
+      localStorage.setItem("maternity_kept_cands", JSON.stringify([...state.keptCands]));
+      updateBadges();
+    }
+
+    function saveFavs() {
+      localStorage.setItem("maternity_favs", JSON.stringify([...state.favs]));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const keepBadge = document.getElementById("keepBadge");
+      const favBadge = document.getElementById("favBadge");
+
+      if (state.keptCands.size > 0) {
+        keepBadge.style.display = "inline-flex";
+        keepBadge.textContent = state.keptCands.size;
+      } else {
+        keepBadge.style.display = "none";
+      }
+
+      if (state.favs.size > 0) {
+        favBadge.style.display = "inline-flex";
+        favBadge.textContent = state.favs.size;
+      } else {
+        favBadge.style.display = "none";
+      }
+    }
+
+    /* ===== 候補ナビゲーション（押した候補が消えず、その候補にフォーカスする直感UI） ===== */
+    function renderNav() {
+      const nav = document.getElementById("candNav");
+      nav.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "cand-chip" + (state.activeCand === "all" ? " active" : "");
+      allBtn.textContent = `すべて (${CANDIDATES.length})`;
+      allBtn.onclick = () => {
+        state.activeCand = "all";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      nav.appendChild(allBtn);
+
+      CANDIDATES.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = state.activeCand === c.id;
+        const isKept = state.keptCands.has(c.id);
+        btn.className = "cand-chip" + (isActive ? " active" : "");
+        btn.innerHTML = `${c.name}${isKept ? '<span class="keep-dot">♥</span>' : ""}`;
+        btn.onclick = () => {
+          // 同じ候補をもう一度押したら「すべて」に戻る、別の候補を押したらその候補だけを表示
+          state.activeCand = (state.activeCand === c.id) ? "all" : c.id;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        nav.appendChild(btn);
+      });
+
+      // アクティブなチップが見切れないよう中央へスクロール
+      requestAnimationFrame(() => {
+        const activeChip = nav.querySelector(".cand-chip.active");
+        if (activeChip) {
+          activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         }
       });
-    });
-    if (flatList.length === 0) {
-      sec.innerHTML += `<p style="color:var(--muted);font-size:0.85rem;">まだお気に入りがありません。写真の★をタップして追加できます。</p>`;
-    } else {
-      sec.appendChild(g);
     }
-    app.appendChild(sec);
-    return;
-  }
 
-  activeCands.forEach(c => {
-    const sec = document.createElement("section");
-    sec.className = "cand-section";
-    sec.innerHTML = `
-      <div class="cand-header">
+    /* ===== 写真カード生成 ===== */
+    function createCard(item, cand, catLabel, flatList, showCandNameOnBadge = false) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = `${cand.name} ${catLabel}`;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.style.display = "none";
+        const fb = document.createElement("div");
+        fb.className = "fallback";
+        fb.innerHTML = `<span>📷</span><span>画像を読み込めませんでした</span>`;
+        card.appendChild(fb);
+      };
+
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = showCandNameOnBadge ? `${cand.name}・${catLabel}` : catLabel;
+
+      const favBtn = document.createElement("button");
+      favBtn.type = "button";
+      favBtn.className = "fav-btn" + (state.favs.has(item.src) ? " is-fav" : "");
+      favBtn.setAttribute("aria-label", "写真をお気に入りに追加");
+      favBtn.textContent = "★";
+      favBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (state.favs.has(item.src)) state.favs.delete(item.src);
+        else state.favs.add(item.src);
+        saveFavs();
+        favBtn.classList.toggle("is-fav", state.favs.has(item.src));
+        if (state.view === "favs") render();
+      };
+
+      const idx = flatList.length;
+      flatList.push({ src: item.src, caption: `${cand.name}（${catLabel}）`, candId: cand.id });
+      card.onclick = () => openLightbox(flatList, idx);
+
+      card.appendChild(img);
+      card.appendChild(badge);
+      card.appendChild(favBtn);
+      return card;
+    }
+
+    /* ===== 候補ごとの写真セクション描画 ===== */
+    function renderCandidatePhotos(c, flatList, useSwipeRail) {
+      const frag = document.createDocumentFragment();
+      const showCostume = (state.cat === "all" || state.cat === "costume") && c.costume.length > 0;
+      const showImage = (state.cat === "all" || state.cat === "image") && c.image.length > 0;
+      const containerClass = useSwipeRail ? "rail" : "grid";
+
+      if (showCostume) {
+        const row = document.createElement("div");
+        row.className = "sub-heading-row";
+        row.innerHTML = `
+      <div class="sub-heading"><span class="sub-heading-tag"></span>衣装 (${c.costume.length}枚)</div>
+      ${useSwipeRail && c.costume.length > 2 ? '<span class="swipe-hint">横にスワイプ →</span>' : ""}
+    `;
+        frag.appendChild(row);
+
+        const listEl = document.createElement("div");
+        listEl.className = containerClass;
+        c.costume.forEach((item) => listEl.appendChild(createCard(item, c, "衣装", flatList)));
+        frag.appendChild(listEl);
+      }
+
+      if (showImage) {
+        const row = document.createElement("div");
+        row.className = "sub-heading-row";
+        row.innerHTML = `
+      <div class="sub-heading"><span class="sub-heading-tag"></span>撮影イメージ (${c.image.length}枚)</div>
+      ${useSwipeRail && c.image.length > 2 ? '<span class="swipe-hint">横にスワイプ →</span>' : ""}
+    `;
+        frag.appendChild(row);
+
+        const listEl = document.createElement("div");
+        listEl.className = containerClass;
+        c.image.forEach((item) => listEl.appendChild(createCard(item, c, "イメージ", flatList)));
+        frag.appendChild(listEl);
+      }
+
+      if (!showCostume && !showImage) {
+        const emptyMsg = document.createElement("p");
+        emptyMsg.style.cssText = "color:var(--muted); font-size:0.82rem; padding:12px 0;";
+        if (state.cat === "image" && c.costume.length > 0) {
+          emptyMsg.textContent = `※この候補は撮影イメージの登録がありません（衣装は ${c.costume.length}枚 あります）。`;
+        } else if (state.cat === "costume" && c.image.length > 0) {
+          emptyMsg.textContent = `※この候補は衣装写真の登録がありません（撮影イメージは ${c.image.length}枚 あります）。`;
+        } else {
+          emptyMsg.textContent = "該当する写真がありません。";
+        }
+        frag.appendChild(emptyMsg);
+      }
+
+      return frag;
+    }
+
+    /* ===== 1. カタログビュー描画 ===== */
+    function renderCatalogView(app, flatList) {
+      const isSingle = state.activeCand !== "all";
+      // 単一候補を見ているときは、一覧性が高いグリッド全展開に自動切り替え
+      const useSwipeRail = !isSingle && state.layout === "swipe";
+
+      // 単一候補選択中は「すべての候補に戻る」バナーを表示
+      if (isSingle) {
+        const current = CANDIDATES.find((c) => c.id === state.activeCand);
+        if (current) {
+          const banner = document.createElement("div");
+          banner.className = "status-banner";
+          banner.innerHTML = `<span>現在 <strong>${current.name}</strong> のすべての写真を表示中</span>`;
+          const backBtn = document.createElement("button");
+          backBtn.type = "button";
+          backBtn.textContent = "← 全候補の一覧に戻る";
+          backBtn.onclick = () => {
+            state.activeCand = "all";
+            render();
+          };
+          banner.appendChild(backBtn);
+          app.appendChild(banner);
+        }
+      }
+
+      const targetCands = isSingle
+        ? CANDIDATES.filter((c) => c.id === state.activeCand)
+        : CANDIDATES;
+
+      targetCands.forEach((c) => {
+        const sec = document.createElement("section");
+        sec.className = "cand-section";
+        const isKept = state.keptCands.has(c.id);
+        const totalPhotos = c.costume.length + c.image.length;
+
+        const header = document.createElement("div");
+        header.className = "cand-header";
+        header.innerHTML = `
+      <div class="cand-title-wrap">
+        <div class="cand-label">PLAN CANDIDATE</div>
         <div class="cand-title">${c.name}</div>
-        <div class="cand-counts">衣装 ${c.costume.length} / イメージ ${c.image.length}</div>
+        <div class="cand-counts">衣装 ${c.costume.length}枚 ／ 撮影イメージ ${c.image.length}枚</div>
       </div>
     `;
-    sec.appendChild(renderCandidateContent(c, flatList));
-    app.appendChild(sec);
-  });
-}
 
-function openLightbox(list, idx) {
-  state.lbList = list;
-  state.lbIndex = idx;
-  updateLightbox();
-  document.getElementById("lightbox").classList.add("open");
-}
+        const btnWrap = document.createElement("div");
+        btnWrap.className = "cand-header-btns";
 
-function updateLightbox() {
-  const item = state.lbList[state.lbIndex];
-  if (!item) return;
-  document.getElementById("lbImg").src = item.src;
-  document.getElementById("lbCaption").textContent = `${item.caption} (${state.lbIndex + 1}/${state.lbList.length})`;
-  document.getElementById("lbFav").textContent = state.favs.has(item.src) ? "★ お気に入り済" : "☆ お気に入り";
-}
+        const keepBtn = document.createElement("button");
+        keepBtn.type = "button";
+        keepBtn.className = "keep-btn" + (isKept ? " is-kept" : "");
+        keepBtn.innerHTML = isKept ? "♥ キープ中" : "♡ キープ";
+        keepBtn.onclick = () => {
+          if (state.keptCands.has(c.id)) state.keptCands.delete(c.id);
+          else state.keptCands.add(c.id);
+          saveKeptCands();
+          render();
+        };
+        btnWrap.appendChild(keepBtn);
 
-document.getElementById("lbClose").onclick = () => document.getElementById("lightbox").classList.remove("open");
-document.getElementById("lightbox").onclick = (e) => {
-  if (e.target.id === "lightbox") document.getElementById("lightbox").classList.remove("open");
-};
-document.getElementById("lbPrev").onclick = () => {
-  state.lbIndex = (state.lbIndex - 1 + state.lbList.length) % state.lbList.length;
-  updateLightbox();
-};
-document.getElementById("lbNext").onclick = () => {
-  state.lbIndex = (state.lbIndex + 1) % state.lbList.length;
-  updateLightbox();
-};
-document.getElementById("lbFav").onclick = () => {
-  const item = state.lbList[state.lbIndex];
-  if (!item) return;
-  if (state.favs.has(item.src)) state.favs.delete(item.src);
-  else state.favs.add(item.src);
-  saveFavs();
-  updateLightbox();
-  render();
-};
-document.addEventListener("keydown", (e) => {
-  const lb = document.getElementById("lightbox");
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") lb.classList.remove("open");
-  if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
-  if (e.key === "ArrowRight") document.getElementById("lbNext").click();
-});
+        header.appendChild(btnWrap);
+        sec.appendChild(header);
+        sec.appendChild(renderCandidatePhotos(c, flatList, useSwipeRail));
 
-function bindGroup(id, key) {
-  const grp = document.getElementById(id);
-  grp.querySelectorAll("button").forEach(btn => {
-    btn.onclick = () => {
-      grp.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      state[key] = btn.dataset[key];
+        // 一覧の横スワイプ表示時は、カード下部にも「この候補を一覧で詳しく見る」ボタンを配置
+        if (!isSingle && useSwipeRail) {
+          const moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "more-card-btn";
+          moreBtn.textContent = `${c.name} の写真をすべて広げて見る（全${totalPhotos}枚） →`;
+          moreBtn.onclick = () => {
+            state.activeCand = c.id;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+          sec.appendChild(moreBtn);
+        }
+
+        app.appendChild(sec);
+      });
+    }
+
+    /* ===== 2. 横並び比較ビュー（カタログギフト比較モード） ===== */
+    function renderCompareView(app, flatList) {
+      const panel = document.createElement("div");
+      panel.className = "compare-panel";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "compare-panel-title";
+      titleRow.innerHTML = `<span>⚖️ 比較する候補を選ぶ（${state.keptCands.size}件キープ中）</span>`;
+
+      if (state.keptCands.size > 0) {
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.style.cssText = "font-size:0.74rem; color:var(--muted); text-decoration:underline;";
+        clearBtn.textContent = "すべて解除";
+        clearBtn.onclick = () => {
+          state.keptCands.clear();
+          saveKeptCands();
+          render();
+        };
+        titleRow.appendChild(clearBtn);
+      }
+      panel.appendChild(titleRow);
+
+      const desc = document.createElement("p");
+      desc.className = "compare-panel-desc";
+      desc.textContent = "見比べたい候補をタップして選ぶと、下に左右横並びで衣装・撮影イメージを比較できます（2〜3候補の比較がおすすめです）。";
+      panel.appendChild(desc);
+
+      const selector = document.createElement("div");
+      selector.className = "compare-selector";
+      CANDIDATES.forEach((c) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        const selected = state.keptCands.has(c.id);
+        chip.className = "cmp-chip" + (selected ? " selected" : "");
+        chip.innerHTML = `${selected ? "♥" : "♡"} ${c.name}`;
+        chip.onclick = () => {
+          if (state.keptCands.has(c.id)) state.keptCands.delete(c.id);
+          else state.keptCands.add(c.id);
+          saveKeptCands();
+          render();
+        };
+        selector.appendChild(chip);
+      });
+      panel.appendChild(selector);
+      app.appendChild(panel);
+
+      const comparedCands = CANDIDATES.filter((c) => state.keptCands.has(c.id));
+      if (comparedCands.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "cand-section empty-state";
+        empty.innerHTML = `
+      <div class="empty-state-icon">⚖️</div>
+      <p>まだ比較する候補が選ばれていません。<br>上のボタンから気になる候補を2つ以上タップするか、<br>カタログ画面で<strong>「♡ キープ」</strong>を押してみてください。</p>
+    `;
+        app.appendChild(empty);
+        return;
+      }
+
+      // 横並び比較ボード（2候補なら画面ぴったり50%:50%、3候補以上なら横スクロールで比較可能）
+      const board = document.createElement("div");
+      board.className = "side-by-side-board";
+
+      const sbsGrid = document.createElement("div");
+      sbsGrid.className = "sbs-grid";
+      if (comparedCands.length === 1) {
+        sbsGrid.style.gridTemplateColumns = "1fr";
+      } else if (comparedCands.length === 2) {
+        sbsGrid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+      } else {
+        sbsGrid.style.gridTemplateColumns = `repeat(${comparedCands.length}, minmax(160px, 1fr))`;
+      }
+
+      comparedCands.forEach((c) => {
+        const col = document.createElement("div");
+        col.className = "sbs-col";
+
+        col.innerHTML = `
+      <div class="sbs-col-header">
+        <div class="sbs-col-title">${c.name}</div>
+        <div class="sbs-col-sub">衣装 ${c.costume.length} / イメージ ${c.image.length}</div>
+      </div>
+    `;
+
+        const photosWrap = document.createElement("div");
+        photosWrap.className = "sbs-photos";
+
+        if (state.cat === "all" || state.cat === "costume") {
+          const lbl = document.createElement("div");
+          lbl.className = "sbs-cat-label";
+          lbl.textContent = `衣装 (${c.costume.length})`;
+          photosWrap.appendChild(lbl);
+
+          if (c.costume.length === 0) {
+            const none = document.createElement("p");
+            none.style.cssText = "font-size:0.74rem; color:var(--muted); text-align:center; padding:12px 4px;";
+            none.textContent = "写真なし";
+            photosWrap.appendChild(none);
+          } else {
+            c.costume.forEach((item) => photosWrap.appendChild(createCard(item, c, "衣装", flatList)));
+          }
+        }
+
+        if (state.cat === "all" || state.cat === "image") {
+          const lbl = document.createElement("div");
+          lbl.className = "sbs-cat-label";
+          lbl.textContent = `撮影イメージ (${c.image.length})`;
+          photosWrap.appendChild(lbl);
+
+          if (c.image.length === 0) {
+            const none = document.createElement("p");
+            none.style.cssText = "font-size:0.74rem; color:var(--muted); text-align:center; padding:12px 4px;";
+            none.textContent = "写真なし";
+            photosWrap.appendChild(none);
+          } else {
+            c.image.forEach((item) => photosWrap.appendChild(createCard(item, c, "イメージ", flatList)));
+          }
+        }
+
+        col.appendChild(photosWrap);
+        sbsGrid.appendChild(col);
+      });
+
+      board.appendChild(sbsGrid);
+      app.appendChild(board);
+    }
+
+    /* ===== 3. お気に入り写真ビュー（候補別に自動集計） ===== */
+    function renderFavsView(app, flatList) {
+      if (state.favs.size === 0) {
+        const empty = document.createElement("section");
+        empty.className = "cand-section empty-state";
+        empty.innerHTML = `
+      <div class="empty-state-icon">★</div>
+      <p>まだお気に入りの写真がありません。<br>気になる写真の右上にある <strong>★</strong> をタップすると、<br>ここに候補ごとでまとまって見返せます。</p>
+    `;
+        app.appendChild(empty);
+        return;
+      }
+
+      let hasAny = false;
+      CANDIDATES.forEach((c) => {
+        const favItems = [];
+        if (state.cat === "all" || state.cat === "costume") {
+          c.costume.forEach((i) => {
+            if (state.favs.has(i.src)) favItems.push({ ...i, catLabel: "衣装" });
+          });
+        }
+        if (state.cat === "all" || state.cat === "image") {
+          c.image.forEach((i) => {
+            if (state.favs.has(i.src)) favItems.push({ ...i, catLabel: "イメージ" });
+          });
+        }
+
+        if (favItems.length === 0) return;
+        hasAny = true;
+
+        const sec = document.createElement("section");
+        sec.className = "cand-section";
+
+        const header = document.createElement("div");
+        header.className = "cand-header";
+        header.innerHTML = `
+      <div class="cand-title-wrap">
+        <div class="cand-title">${c.name}</div>
+        <div class="cand-counts">お気に入り写真 ${favItems.length}枚</div>
+      </div>
+    `;
+
+        const isKept = state.keptCands.has(c.id);
+        const keepBtn = document.createElement("button");
+        keepBtn.type = "button";
+        keepBtn.className = "keep-btn" + (isKept ? " is-kept" : "");
+        keepBtn.innerHTML = isKept ? "♥ キープ中" : "♡ 候補をキープ";
+        keepBtn.onclick = () => {
+          if (state.keptCands.has(c.id)) state.keptCands.delete(c.id);
+          else state.keptCands.add(c.id);
+          saveKeptCands();
+          render();
+        };
+        header.appendChild(keepBtn);
+        sec.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+        favItems.forEach((item) => grid.appendChild(createCard(item, c, item.catLabel, flatList)));
+        sec.appendChild(grid);
+        app.appendChild(sec);
+      });
+
+      if (!hasAny) {
+        const empty = document.createElement("section");
+        empty.className = "cand-section empty-state";
+        empty.textContent = "選択中のカテゴリ（衣装／撮影イメージ）にお気に入り写真はありません。";
+        app.appendChild(empty);
+      }
+    }
+
+    /* ===== 全体描画 ===== */
+    function render() {
+      document.documentElement.style.setProperty("--fit-mode", state.fit);
+      updateBadges();
+
+      const heading = document.getElementById("pageHeading");
+      const catalogToolbar = document.getElementById("catalogToolbar");
+      const subViewToolbar = document.getElementById("subViewToolbar");
+      const layoutGroup = document.getElementById("layoutGroup");
+
+      // ボトムナビのアクティブ状態同期
+      document.querySelectorAll(".nav-tab[data-view]").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.view === state.view);
+      });
+
+      // カテゴリボタンのアクティブ状態同期
+      document.querySelectorAll("#catGroup button, #subCatGroup button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === state.cat);
+      });
+
+      if (state.view === "catalog") {
+        heading.textContent = "撮影プラン カタログ";
+        catalogToolbar.style.display = "block";
+        subViewToolbar.style.display = "none";
+        // 単一候補表示時は常に全展開なのでレイアウト切替を隠す
+        layoutGroup.style.display = state.activeCand === "all" ? "inline-flex" : "none";
+        renderNav();
+      } else if (state.view === "compare") {
+        heading.textContent = "候補を並べて比較";
+        catalogToolbar.style.display = "none";
+        subViewToolbar.style.display = "block";
+      } else if (state.view === "favs") {
+        heading.textContent = "お気に入りの写真";
+        catalogToolbar.style.display = "none";
+        subViewToolbar.style.display = "block";
+      }
+
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      const flatList = [];
+
+      if (state.view === "catalog") {
+        renderCatalogView(app, flatList);
+      } else if (state.view === "compare") {
+        renderCompareView(app, flatList);
+      } else if (state.view === "favs") {
+        renderFavsView(app, flatList);
+      }
+    }
+
+    /* ===== ライトボックス（拡大＆スマホ左右スワイプ対応） ===== */
+    function openLightbox(list, idx) {
+      state.lbList = list;
+      state.lbIndex = idx;
+      updateLightbox();
+      document.getElementById("lightbox").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      if (!document.getElementById("welcomeOverlay").classList.contains("open")) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    function updateLightbox() {
+      const item = state.lbList[state.lbIndex];
+      if (!item) return;
+      const imgEl = document.getElementById("lbImg");
+      imgEl.src = item.src;
+      document.getElementById("lbCaption").textContent = item.caption;
+      document.getElementById("lbCounter").textContent = `${state.lbIndex + 1} / ${state.lbList.length}`;
+
+      const favBtn = document.getElementById("lbFav");
+      const isFav = state.favs.has(item.src);
+      favBtn.textContent = isFav ? "★ お気に入り登録済" : "☆ 写真をお気に入り";
+      favBtn.classList.toggle("is-fav", isFav);
+    }
+
+    function stepLightbox(delta) {
+      if (!state.lbList.length) return;
+      state.lbIndex = (state.lbIndex + delta + state.lbList.length) % state.lbList.length;
+      updateLightbox();
+    }
+
+    document.getElementById("lbClose").onclick = closeLightbox;
+    document.getElementById("lbStage").onclick = (e) => {
+      if (e.target.id === "lbStage") closeLightbox();
+    };
+    document.getElementById("lbPrev").onclick = () => stepLightbox(-1);
+    document.getElementById("lbNext").onclick = () => stepLightbox(1);
+    document.getElementById("lbFav").onclick = () => {
+      const item = state.lbList[state.lbIndex];
+      if (!item) return;
+      if (state.favs.has(item.src)) state.favs.delete(item.src);
+      else state.favs.add(item.src);
+      saveFavs();
+      updateLightbox();
       render();
     };
-  });
-}
 
-bindGroup("modeGroup", "mode");
-bindGroup("catGroup", "cat");
-bindGroup("fitGroup", "fit");
+    // スマホ用タッチスワイプ操作（左右で前後移動・下スワイプで閉じる）
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const lbStage = document.getElementById("lbStage");
 
-render();
-</script>
+    lbStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lbStage.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) stepLightbox(1);
+        else stepLightbox(-1);
+      } else if (dy > 80 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+        closeLightbox();
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    /* ===== イベントバインド ===== */
+    function bindPillGroup(id, key) {
+      const grp = document.getElementById(id);
+      if (!grp) return;
+      grp.querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          state[key] = btn.dataset[key];
+          grp.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        };
+      });
+    }
+
+    bindPillGroup("catGroup", "cat");
+    bindPillGroup("subCatGroup", "cat");
+    bindPillGroup("fitGroup", "fit");
+    bindPillGroup("layoutGroup", "layout");
+
+    document.querySelectorAll(".nav-tab[data-view]").forEach((tab) => {
+      tab.onclick = () => {
+        state.view = tab.dataset.view;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
+
+    initWelcomeModal();
+    render();
+  </script>
 </body>
+
 </html>
